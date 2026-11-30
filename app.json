@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "jaktappen",
-    "slug": "jaktappen",
+    "slug": "jaktapp",
     "scheme": "jaktappen",
     "version": "0.0.1",
     "orientation": "portrait",
@@ -26,6 +26,12 @@
     "plugins": ["expo-router", "expo-status-bar"],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "113aed5c-69b5-456b-a9c7-00ac12d603c7"
+      }
+    },
+    "owner": "kaptensparv1"
   }
 }
