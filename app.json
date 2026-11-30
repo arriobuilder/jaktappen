@@ -23,10 +23,7 @@
       "output": "single",
       "favicon": "./assets/favicon.png"
     },
-    "plugins": ["expo-router", "expo-status-bar"],
-    "experiments": {
-      "typedRoutes": true
-    },
+    "plugins": ["expo-router", "expo-status-bar", "expo-font", "expo-splash-screen", "expo-asset"],
     "extra": {
       "eas": {
         "projectId": "113aed5c-69b5-456b-a9c7-00ac12d603c7"

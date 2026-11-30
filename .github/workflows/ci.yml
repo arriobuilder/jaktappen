@@ -23,9 +23,24 @@ jobs:
       - run: npm run check
       - run: npm run build:web
 
+  a11y:
+    name: Tillgänglighet (WCAG 2.2 AA, axe)
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build:web
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:a11y
+
   deploy:
     name: Publicera webben (EAS Hosting)
-    needs: check
+    needs: [check, a11y]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
