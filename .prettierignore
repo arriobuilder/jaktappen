@@ -1,0 +1,4 @@
+dist
+.expo
+docs
+package-lock.json
