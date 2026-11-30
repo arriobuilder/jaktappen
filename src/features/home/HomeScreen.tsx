@@ -1,3 +1,4 @@
+import type { Href } from 'expo-router';
 import { View } from 'react-native';
 
 import {
@@ -7,19 +8,45 @@ import {
   CardRows,
   Dot,
   MascotSlot,
-  Meter,
+  MockBadge,
+  MockNotice,
   Row,
   Screen,
+  SectionHeader,
   TextLink,
+  Tile,
 } from '@/components';
+import { isEnabled } from '@/config/features';
+import { PackageMeter } from '@/features/prepare/components/PackageMeter';
 import { formatDayHeading, greetingFor } from '@/lib/date';
-import { mockHome } from '@/mock/home';
 import { t } from '@/text';
 import { useTheme } from '@/theme';
 
+import {
+  getDailyQuestion,
+  getDailySpecies,
+  getHomePackages,
+  getStreakWeeks,
+  type DailySpecies,
+} from './data';
+import { useAsync } from '@/lib/async';
+
+/** Rutter som byggs av andra delar. Typas löst tills de finns. */
+const routes = {
+  newThisYear: '/infor/nytt' as Href,
+  yearRound: '/infor/aret-runt' as Href,
+  pass: '/pass' as Href,
+  calendar: '/kalender' as Href,
+  settings: '/installningar' as Href,
+};
+
 export function HomeScreen({ now = new Date() }: { now?: Date }) {
   const theme = useTheme();
-  const data = mockHome;
+  const day = now.toDateString();
+  const question = useAsync(() => getDailyQuestion(now), [day]);
+  const species = useAsync(() => getDailySpecies(now), [day]);
+  const packages = getHomePackages();
+  const streak = getStreakWeeks();
 
   return (
     <Screen>
@@ -35,78 +62,121 @@ export function HomeScreen({ now = new Date() }: { now?: Date }) {
         <View style={{ paddingBottom: theme.space.xxs }}>
           <Row gap={theme.space.xs + 1}>
             <Dot />
-            <AppText variant="label">{t.home.streak(data.streakWeeks)}</AppText>
+            <AppText variant="label">{t.home.streak(streak)}</AppText>
           </Row>
         </View>
       </Row>
 
       <MascotSlot place="home" />
 
-      <Card variant="feature" padding="large" gap={theme.space.lg}>
-        <Row justify="space-between">
-          <AppText variant="eyebrow" tone="onPrimaryMuted">
-            {t.home.dailyQuestion}
-          </AppText>
-          <AppText variant="eyebrow" tone="onPrimaryMuted">
-            {data.dailyQuestion.category}
-          </AppText>
-        </Row>
-        <AppText variant="feature" tone="onPrimary">
-          {data.dailyQuestion.text}
-        </AppText>
-        <Button
-          label={t.home.answer}
-          href="/trana"
-          variant="inverse"
-          style={{ alignSelf: 'flex-start' }}
-        />
-      </Card>
-
-      <View style={{ gap: theme.space.md }}>
-        <Row justify="space-between" align="baseline">
-          <AppText variant="heading" accessibilityRole="header">
-            {t.home.prepare}
-          </AppText>
-          <TextLink href="/infor" label={t.home.allPackages} />
-        </Row>
-        <Card padding="none">
-          <CardRows>
-            {data.packages.map((p) => {
-              const status =
-                p.ready === null ? t.home.notStarted : t.home.ready(Math.round(p.ready * 100));
-              return (
-                <View key={p.id} style={{ gap: theme.space.md }}>
-                  <Row justify="space-between" align="baseline">
-                    <AppText variant="itemTitle">{p.title}</AppText>
-                    <AppText variant="meta" tone="muted">
-                      {status}
-                    </AppText>
-                  </Row>
-                  <Meter value={p.ready ?? 0} accessibilityLabel={`${p.title}, ${status}`} />
-                </View>
-              );
-            })}
-          </CardRows>
-        </Card>
-      </View>
-
-      <Row gap={theme.space.md} align="flex-start">
-        <Card gap={theme.space.xs} style={{ flex: 1, alignSelf: 'stretch' }}>
-          <Row gap={theme.space.xs + 1}>
-            <Dot />
-            <AppText variant="eyebrow" tone="muted">
-              {t.home.newThisYear}
+      {isEnabled('home.dailyQuestion') && (
+        <Card variant="feature" padding="large" gap={theme.space.lg}>
+          <Row justify="space-between">
+            <AppText variant="eyebrow" tone="onPrimaryMuted">
+              {t.home.dailyQuestion}
+            </AppText>
+            <AppText variant="eyebrow" tone="onPrimaryMuted">
+              {question?.category ?? ''}
             </AppText>
           </Row>
-          <AppText variant="bodyStrong">{data.newThisYear}</AppText>
-        </Card>
-        <Card gap={theme.space.xs} style={{ flex: 1, alignSelf: 'stretch' }}>
-          <AppText variant="eyebrow" tone="muted">
-            {t.home.yearRound}
+          <AppText variant="feature" tone="onPrimary">
+            {question?.text ?? t.home.loading}
           </AppText>
-          <AppText variant="bodyStrong">{data.yearRound}</AppText>
+          <Button
+            label={t.home.answer}
+            href={(question ? `/trana/runda?kort=${question.id}` : '/trana') as Href}
+            variant="inverse"
+            style={{ alignSelf: 'flex-start' }}
+          />
         </Card>
-      </Row>
+      )}
+
+      {isEnabled('home.dailySpecies') && species && <DailySpeciesCard species={species} />}
+
+      {isEnabled('home.prepare') && (
+        <View style={{ gap: theme.space.md }}>
+          <SectionHeader
+            title={t.home.prepare}
+            link={{ label: t.home.allPackages, href: '/infor' }}
+          />
+          <Card padding="none">
+            <CardRows>
+              {packages.map((p) => (
+                <PackageMeter key={p.id} title={p.title} progress={p.progress} />
+              ))}
+            </CardRows>
+          </Card>
+        </View>
+      )}
+
+      {isEnabled('home.tiles') && (
+        <View style={{ gap: theme.space.md }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.space.md }}>
+            <Tile
+              title={t.home.tiles.newThisYear.title}
+              text={t.home.tiles.newThisYear.text}
+              href={routes.newThisYear}
+              dot
+            />
+            <Tile
+              title={t.home.tiles.yearRound.title}
+              text={t.home.tiles.yearRound.text}
+              href={routes.yearRound}
+            />
+            <Tile
+              title={t.home.tiles.pass.title}
+              text={t.home.tiles.pass.text}
+              href={routes.pass}
+            />
+            <Tile
+              title={t.home.tiles.calendar.title}
+              text={t.home.tiles.calendar.text}
+              href={routes.calendar}
+            />
+          </View>
+        </View>
+      )}
+
+      <View style={{ alignSelf: 'flex-start' }}>
+        <TextLink href={routes.settings} label={t.home.settings} />
+      </View>
+
+      <MockNotice />
     </Screen>
+  );
+}
+
+function DailySpeciesCard({ species }: { species: DailySpecies }) {
+  const theme = useTheme();
+  return (
+    <Card gap={theme.space.md}>
+      <Row justify="space-between">
+        <AppText variant="heading" accessibilityRole="header">
+          {t.home.dailySpecies.title}
+        </AppText>
+        <MockBadge />
+      </Row>
+      <View
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={t.home.dailySpecies.imageLabel(species.name)}
+        style={{
+          aspectRatio: 16 / 9,
+          borderRadius: theme.radius.md,
+          borderWidth: theme.line.thick,
+          borderStyle: 'dashed',
+          borderColor: theme.color.line,
+          backgroundColor: theme.color.lineLight,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <AppText variant="meta" tone="muted">
+          {t.home.dailySpecies.imageMissing}
+        </AppText>
+      </View>
+      <AppText variant="itemTitle">{species.name}</AppText>
+      <AppText tone="muted">{species.text ?? t.home.dailySpecies.textMissing}</AppText>
+    </Card>
   );
 }

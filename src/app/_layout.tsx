@@ -6,13 +6,20 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { initServices } from '@/services';
 import { t } from '@/text';
-import { ThemeProvider, activeTheme } from '@/theme';
+import { ThemeProvider, activeTheme, useSystemTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const theme = useSystemTheme();
   const [loaded, error] = useFonts(activeTheme.font.files);
+
+  useEffect(() => {
+    // Anonymt id, mätning av appstart. Kastar aldrig fel.
+    initServices();
+  }, []);
 
   useEffect(() => {
     // Skärmläsare väljer uttal efter sidans språk (WCAG 3.1.1).
@@ -27,8 +34,8 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <ThemeProvider theme={activeTheme}>
-        <StatusBar style="dark" />
+      <ThemeProvider theme={theme}>
+        <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
         <Stack screenOptions={{ headerShown: false }} />
       </ThemeProvider>
     </SafeAreaProvider>

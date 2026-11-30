@@ -7,9 +7,10 @@ import {
 
 import type { Theme } from '../types';
 
-/** A2 · Höstmorgon. Värden från byggplanen och A2-skärmarna i docs/a2-referens. */
+/** A2 · Höstmorgon. Värden från byggplanen och A2-skärmarna i docs/underlag/a2-referens. */
 export const a2: Theme = {
   name: 'A2',
+  mode: 'light',
   color: {
     background: '#F4F2EC',
     surface: '#FFFFFF',

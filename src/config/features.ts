@@ -33,6 +33,8 @@ export const features = {
   'pass.screen': true,
   'pass.location': true,
   'calendar.screen': true,
+  // Utseende
+  'theme.dark': true,
   // Utveckling
   'dev.menu': true,
 } as const satisfies Record<string, boolean>;

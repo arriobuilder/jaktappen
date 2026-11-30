@@ -1,6 +1,5 @@
-import { ComingSoon } from '@/components';
-import { t } from '@/text';
+import { LookupScreen } from '@/features/lookup/LookupScreen';
 
 export default function Screen() {
-  return <ComingSoon title={t.menu.lookup} />;
+  return <LookupScreen />;
 }

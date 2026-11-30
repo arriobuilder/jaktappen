@@ -39,3 +39,13 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Jaktappen: projektregler
+
+Läs [docs/praxis/](docs/praxis/README.md) och [docs/struktur.md](docs/struktur.md) innan du ändrar något.
+
+- Ändra aldrig facit, och hitta inte på innehåll, träffzoner eller artbestämningar. Flagga det som ser fel ut.
+- Inga färger, mått eller texter direkt i skärmar. Använd temat, `AppText` och `src/text/`.
+- Låtsasinnehåll ligger i `src/mock/` och märks med `MockNotice` eller `MockBadge`.
+- WCAG 2.2 AA: `npm run check` och `npm run test:a11y` ska gå igenom.
+- Nya delar hamnar bakom en brytare i `src/config/features.ts`.

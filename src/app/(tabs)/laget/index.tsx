@@ -1,6 +1,5 @@
-import { ComingSoon } from '@/components';
-import { t } from '@/text';
+import { TeamScreen } from '@/features/team/TeamScreen';
 
 export default function Screen() {
-  return <ComingSoon title={t.menu.team} />;
+  return <TeamScreen />;
 }

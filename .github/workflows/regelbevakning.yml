@@ -1,0 +1,22 @@
+name: Regelbevakning
+
+# Varje måndag: jämför lagarna som korten bygger på med utgångsläget.
+# Rött jobb = en lag har ändrats, och korten som listas i sammanfattningen ska granskas.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bevaka:
+    name: Bevaka lagtext (riksdagens öppna data)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - run: npm run regler:bevaka

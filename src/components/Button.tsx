@@ -16,6 +16,9 @@ export interface ButtonProps {
   size?: ButtonSize;
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
+  /** Förklaring som skärmläsare läser, t.ex. varför knappen är avstängd. */
+  accessibilityHint?: string;
+  disabled?: boolean;
 }
 
 export function Button({
@@ -26,13 +29,16 @@ export function Button({
   size = 'md',
   style,
   accessibilityLabel,
+  accessibilityHint,
+  disabled = false,
 }: ButtonProps) {
   const theme = useTheme();
   const colors = {
     primary: { bg: theme.color.primary, fg: 'onPrimary' as const, border: theme.color.primary },
     inverse: { bg: theme.color.onPrimary, fg: 'default' as const, border: theme.color.onPrimary },
     secondary: { bg: theme.color.surface, fg: 'default' as const, border: theme.color.line },
-  }[variant];
+    disabled: { bg: theme.color.lineLight, fg: 'muted' as const, border: theme.color.line },
+  }[disabled ? 'disabled' : variant];
 
   const box: ViewStyle =
     size === 'lg'
@@ -47,6 +53,10 @@ export function Button({
     <Pressable
       accessibilityRole={href ? 'link' : 'button'}
       accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled }}
+      aria-disabled={disabled}
+      disabled={disabled}
       onPress={onPress}
       style={StyleSheet.flatten([
         styles.base,
@@ -61,7 +71,7 @@ export function Button({
     </Pressable>
   );
 
-  return href ? (
+  return href && !disabled ? (
     <Link href={href} asChild>
       {button}
     </Link>

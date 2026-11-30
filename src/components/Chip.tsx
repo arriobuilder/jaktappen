@@ -19,6 +19,7 @@ export function Chip({
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: !!selected }}
+      aria-checked={!!selected}
       onPress={onPress}
       style={{
         minHeight: theme.size.touch - 8,

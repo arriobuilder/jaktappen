@@ -1,0 +1,33 @@
+{
+  "sparad": "2026-11-30",
+  "lagar": {
+    "1987:259": {
+      "ref": "1987:259",
+      "title": "Jaktlag (1987:259)",
+      "amended": "t.o.m. SFS 2026:832",
+      "hash": "35216572398415ec",
+      "url": "https://data.riksdagen.se/dokument/sfs-1987-259.html"
+    },
+    "1987:905": {
+      "ref": "1987:905",
+      "title": "Jaktförordning (1987:905)",
+      "amended": "t.o.m. SFS 2026:1693",
+      "hash": "86572f631328be3e",
+      "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html"
+    },
+    "2026:408": {
+      "ref": "2026:408",
+      "title": "Vapenlag (2026:408)",
+      "amended": "t.o.m. SFS 2026:1596",
+      "hash": "4f8d706390775c49",
+      "url": "https://data.riksdagen.se/dokument/sfs-2026-408.html"
+    },
+    "2026:409": {
+      "ref": "2026:409",
+      "title": "Vapenförordning (2026:409)",
+      "amended": "t.o.m. SFS 2026:1484",
+      "hash": "4f28e4d664130f76",
+      "url": "https://data.riksdagen.se/dokument/sfs-2026-409.html"
+    }
+  }
+}

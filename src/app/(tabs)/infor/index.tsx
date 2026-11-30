@@ -1,6 +1,5 @@
-import { ComingSoon } from '@/components';
-import { t } from '@/text';
+import { PrepareScreen } from '@/features/prepare/PrepareScreen';
 
-export default function Screen() {
-  return <ComingSoon title={t.menu.prepare} />;
+export default function Index() {
+  return <PrepareScreen />;
 }

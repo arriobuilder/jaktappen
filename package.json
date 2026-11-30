@@ -14,7 +14,10 @@
     "test": "jest",
     "check": "npm run typecheck && npm run lint && npm run test",
     "build:web": "expo export --platform web",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "mock:report": "node scripts/mock-report.mjs",
+    "regler:bevaka": "node scripts/regelbevakning/bevaka.mjs",
+    "bilder:licens": "node scripts/bildlicenser/kontrollera.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/schibsted-grotesk": "^0.4.2",
@@ -58,6 +61,9 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "/e2e/"
+    ],
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
     ]
   }
 }

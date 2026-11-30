@@ -1,0 +1,93 @@
+{
+  "kontrollerad": "2026-11-30",
+  "filer": [
+    {
+      "cards": "T-ART-MARDHUND",
+      "file": "File:Nyctereutes procyonoides 16072008.jpg",
+      "found": true,
+      "license": "CC BY 3.0",
+      "free": true,
+      "author": "Jukka A. Lång",
+      "description": "Raccoon dog (Nyctereutes procyonoides). Photo taken near Kurikka, Finland.",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Nyctereutes_procyonoides_16072008.jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "cards": "T-ART-GRAVLING",
+      "file": "File:European Badger - Meles meles (51195321848).jpg",
+      "found": true,
+      "license": "CC BY 2.0",
+      "free": true,
+      "author": "caroline legg",
+      "description": "Scotland - Meles meles",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:European_Badger_-_Meles_meles_(51195321848).jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "cards": "T-ART-DOVHJORT",
+      "file": "File:Fallow Deer (Dama dama).jpg",
+      "found": true,
+      "license": "CC BY 3.0",
+      "free": true,
+      "author": "Michael Gäbler",
+      "description": "Fallow Deer in the Lüneburg Heath Wildlife Park near Nindorf, Hanstedt, Germany",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Fallow_Deer_(Dama_dama).jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "cards": "T-ART-ORRE",
+      "file": "File:Lyrurus tetrix lekking Sweden.jpg",
+      "found": true,
+      "license": "CC BY 2.0",
+      "free": true,
+      "author": "Billy Lindblom from Hallsberg, Sweden",
+      "description": "Black Grouse, saw about 10 ex of them. They had their little show for me. This is a wet moss so its difficult to walk around here but i managed it. The best is ",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Lyrurus_tetrix_lekking_Sweden.jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "cards": "T-KON-RABOCK, T-TRAFF-RADJUR",
+      "file": "File:Roe deer (Capreolus capreolus) young male Cumnor 2.jpg",
+      "found": true,
+      "license": "CC BY-SA 4.0",
+      "free": true,
+      "author": "Charles J. Sharp",
+      "description": "Roe deer (Capreolus capreolus) young male, Cumnor, Oxfordshire, UK",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Roe_deer_(Capreolus_capreolus)_young_male_Cumnor_2.jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "cards": "T-ALDER-ALGKO",
+      "file": "File:Eland - Elk - Moose - Alces alces 5.jpg",
+      "found": true,
+      "license": "CC BY 4.0",
+      "free": true,
+      "author": "Bouke ten Cate",
+      "description": "An Elk (Alces alces) with her calf in Hedmark - Norway",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Eland_-_Elk_-_Moose_-_Alces_alces_5.jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "cards": "T-SKJUT-SUGGA",
+      "file": "File:Sus scrofa LC0074.jpg",
+      "found": true,
+      "license": "CC BY-SA 2.0 de",
+      "free": true,
+      "author": "Jörg Hempel",
+      "description": "Wild Boar (Sus scrofa), sounder, consisting of a sow, her piglets and a female from her previous year offspring; Chemnitz, Germany",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Sus_scrofa_LC0074.jpg",
+      "mime": "image/jpeg"
+    },
+    {
+      "cards": "T-LATE-ORRE",
+      "file": "File:Black grouse - rolling and hissing sounds.ogg",
+      "found": true,
+      "license": "CC BY-SA 4.0",
+      "free": true,
+      "author": "Carl Steinbeißer",
+      "description": "Black grouse - recorded in 2022 in the northern Alps during the mating season of the black grouse. Both rolling and hissing sounds of the black grouse audible",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:Black_grouse_-_rolling_and_hissing_sounds.ogg",
+      "mime": "application/ogg"
+    }
+  ]
+}

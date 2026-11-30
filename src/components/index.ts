@@ -17,3 +17,5 @@ export { SearchField } from './SearchField';
 export { SectionHeader } from './SectionHeader';
 export { Segmented, type SegmentedOption } from './Segmented';
 export { TextLink } from './TextLink';
+export { FormMessage, TextField } from './TextField';
+export { Tile } from './Tile';

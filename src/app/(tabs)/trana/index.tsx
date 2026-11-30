@@ -1,6 +1,5 @@
-import { ComingSoon } from '@/components';
-import { t } from '@/text';
+import { TrainHome } from '@/features/train';
 
 export default function Screen() {
-  return <ComingSoon title={t.menu.train} />;
+  return <TrainHome />;
 }

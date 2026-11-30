@@ -1,0 +1,1070 @@
+{
+  "origin": "docs/underlag/2026-11-23-jaktapp-25-fragor.json",
+  "cards": [
+    {
+      "id": "VAP-DAMPARE",
+      "kind": "single",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "Du har licens på en studsare för jakt och vill ha en ljuddämpare till den. Vad gäller?",
+      "explanation": "Den som har rätt att inneha ett skjutvapen för skjutning får utan särskilt tillstånd inneha ljuddämpare som passar till vapnet. Det är samma regel som för ammunition. Kravet på egen licens för dämparen togs bort 1 juli 2022, och den nya vapenlagen från 1 juni 2026 behåller ordningen.",
+      "source": {
+        "title": "Vapenlag (2026:408) 6 kap. 1 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-2026-408.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "ruleChanged": "2022",
+      "options": [
+        {
+          "id": "a",
+          "text": "Du får inneha en ljuddämpare som passar vapnet utan särskilt tillstånd"
+        },
+        {
+          "id": "b",
+          "text": "Du måste söka ett eget tillstånd för ljuddämparen, knutet till just det vapnet"
+        },
+        {
+          "id": "c",
+          "text": "Du behöver tillstånd om du inte kan visa läkarintyg på hörselskada"
+        },
+        {
+          "id": "d",
+          "text": "Ljuddämpare får bara användas vid skyddsjakt"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "AMM-KLASS",
+      "kind": "order",
+      "category": "jaktmedel",
+      "status": "verified",
+      "prompt": "Vanlig jakt ovan jord med kulgevär. Ordna viltet efter vilken kulklass som minst krävs, från klenast (klass 4) till grövst (klass 1).",
+      "explanation": "Klass 4 räcker till bland annat gräsand. Rödräv kräver minst klass 3, rådjur minst klass 2 och vildsvin klass 1. Klass 1 krävs också för älg, hjortar, mufflonfår, varg och björn.",
+      "source": {
+        "title": "Naturvårdsverkets föreskrifter NFS 2023:8, 2 kap. 11 till 14 §§",
+        "url": "https://www.naturvardsverket.se/lagar-och-regler/foreskrifter-och-allmanna-rad/2023/nfs-20238/",
+        "type": "myndighet"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-09-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": ["testkort"],
+      "items": [
+        {
+          "id": "a",
+          "text": "Gräsand"
+        },
+        {
+          "id": "b",
+          "text": "Rödräv"
+        },
+        {
+          "id": "c",
+          "text": "Rådjur"
+        },
+        {
+          "id": "d",
+          "text": "Vildsvin"
+        }
+      ],
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "VAP-STUGA",
+      "kind": "single",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "Du vill förvara två studsare i din jaktstuga över säsongen. Vad krävs?",
+      "explanation": "Sedan 1 juni 2026 får vapen förvaras i en annan bostad eller lokal som du har tillgång till, om förvaringen är lika säker och du har anmält det till Polismyndigheten. Anmälan ska vara skriftlig och ange vilka vapen det gäller och var de ska förvaras. Polisen prövar inte platsen, ansvaret är ditt. Lämnar du vapnen till någon annan krävs däremot tillstånd.",
+      "source": {
+        "title": "Vapenlag (2026:408) 12 kap. 3 §, vapenförordning (2026:409) 15 kap. 1 §, Polismyndigheten",
+        "url": "https://polisen.se/tjanster-tillstand/vapen-regler-och-tillstand/nyheter-i-vapenlagstiftningen-fran-1-juni-2026/",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-01",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "ruleChanged": "2026",
+      "options": [
+        {
+          "id": "a",
+          "text": "En anmälan till Polismyndigheten, och förvaringen ska vara lika säker som hemma"
+        },
+        {
+          "id": "b",
+          "text": "Ett tillstånd från Polismyndigheten innan vapnen flyttas dit"
+        },
+        {
+          "id": "c",
+          "text": "Ingenting, så länge stugan har ett säkerhetsskåp"
+        },
+        {
+          "id": "d",
+          "text": "Det går inte. Vapen får bara förvaras i den stadigvarande bostaden"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "EFT-VILTOLYCKA",
+      "kind": "sort",
+      "category": "eftersok",
+      "status": "verified",
+      "prompt": "Du krockar med djuret på väg hem från jakten. För vilka djur är du skyldig att märka ut platsen och underrätta polisen?",
+      "explanation": "Skyldigheten gäller björn, varg, järv, lo, älg, hjort, rådjur, utter, vildsvin, mufflonfår och örn. Den gäller även om djuret inte syns vara skadat. Polisen anger att du ska ringa 112 och märka ut platsen, och att underlåtenhet är straffbar. Utter och örn är de som oftast glöms.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 40 §, Polismyndigheten",
+        "url": "https://polisen.se/lagar-och-regler/trafik-och-fordon/viltolyckor/",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": ["testkort"],
+      "buckets": [
+        {
+          "id": "1",
+          "label": "Märk ut och underrätta polisen"
+        },
+        {
+          "id": "2",
+          "label": "Ingen sådan skyldighet"
+        }
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "Älg",
+          "bucket": "1"
+        },
+        {
+          "id": "b",
+          "text": "Rådjur",
+          "bucket": "1"
+        },
+        {
+          "id": "c",
+          "text": "Vildsvin",
+          "bucket": "1"
+        },
+        {
+          "id": "d",
+          "text": "Utter",
+          "bucket": "1"
+        },
+        {
+          "id": "e",
+          "text": "Havsörn",
+          "bucket": "1"
+        },
+        {
+          "id": "f",
+          "text": "Rödräv",
+          "bucket": "2"
+        },
+        {
+          "id": "g",
+          "text": "Grävling",
+          "bucket": "2"
+        },
+        {
+          "id": "h",
+          "text": "Fälthare",
+          "bucket": "2"
+        }
+      ]
+    },
+    {
+      "id": "VAP-BILEN",
+      "kind": "single",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "Ni kör bil mellan två såtar. Din studsare ligger i fodral i bagaget. Patronläget är tomt, men tre patroner sitter kvar i vapnets magasin. Är det tillåtet?",
+      "explanation": "Om ett skjutvapen förvaras i ett motordrivet fortskaffningsmedel får det inte finnas ammunition i vapnets patronläge eller magasin. Regeln gäller även korta förflyttningar under jakten. Enligt vapenlagen ska ett vapen dessutom vara oladdat när det transporteras.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 22 §, vapenlag (2026:408) 12 kap. 6 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "options": [
+        {
+          "id": "a",
+          "text": "Nej. I ett motorfordon får det inte finnas ammunition i vare sig patronläge eller magasin"
+        },
+        {
+          "id": "b",
+          "text": "Ja, det räcker att patronläget är tomt"
+        },
+        {
+          "id": "c",
+          "text": "Ja, eftersom vapnet ligger i fodral"
+        },
+        {
+          "id": "d",
+          "text": "Ja, under pågående jakt gäller inte kravet"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "MRK-RADJUR",
+      "kind": "truefalse",
+      "category": "jaktmedel",
+      "status": "verified",
+      "prompt": "Sant eller falskt: Det termiska sikte du använder på vildsvin får du också använda när du vaktar på rådjur i skymningen.",
+      "explanation": "Huvudregeln är att kulgevär inte får ha lampa, mörkersikte eller termiskt sikte vid jakt. Undantag finns för vildsvin, för hjort där jakt är tillåten hela dygnet och vid eftersök på klövvilt. Rådjur omfattas inte av något av undantagen.",
+      "source": {
+        "title": "Naturvårdsverkets föreskrifter NFS 2023:8, 2 kap. 7 och 19 §§ och 7 kap. 2 §, jaktförordning (1987:905) 14 a §",
+        "url": "https://www.naturvardsverket.se/lagar-och-regler/foreskrifter-och-allmanna-rad/2023/nfs-20238/",
+        "type": "myndighet"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-09-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": ["testkort"],
+      "answer": false
+    },
+    {
+      "id": "JKT-DYGN",
+      "kind": "single",
+      "category": "jakt",
+      "status": "verified",
+      "prompt": "Älgjakt med drivande hund. Solen gick ner för tio minuter sedan och hunden driver fortfarande. Vad gäller?",
+      "explanation": "Älg, hjort och rådjur får jagas från en timme före solens uppgång till en timme efter solens nedgång. Under timmen efter solnedgången får jakten bara bedrivas som smyg- eller vaktjakt. Samma regel gäller varg, järv och lo. Länsstyrelsen kan besluta om undantag.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 9 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "options": [
+        {
+          "id": "a",
+          "text": "Drevjakten ska avbrytas. Under timmen efter solnedgången får älg bara jagas som smyg- eller vaktjakt"
+        },
+        {
+          "id": "b",
+          "text": "Jakten får fortsätta som vanligt i en timme till"
+        },
+        {
+          "id": "c",
+          "text": "All älgjakt ska upphöra i samma stund som solen går ner"
+        },
+        {
+          "id": "d",
+          "text": "Jakten får fortsätta så länge det finns skjutljus"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "VAP-LAN",
+      "kind": "multi",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "En jaktkamrat vill låna din studsare till älgveckan och jaga på egen hand med den. Vilka påståenden stämmer?",
+      "explanation": "Ett vapen får lånas ut vid enstaka tillfällen, för samma ändamål som ditt tillstånd, i högst två veckor. Låntagaren behöver lånetillstånd om han inte själv har tillstånd för ett vapen av samma typ. Du ska kontrollera hans tillståndsbevis innan du lämnar över vapnet, och han ska kunna visa ett låneintyg när han har vapnet med sig på egen hand. Vidareutlåning är bara tillåten under hans egen uppsikt. Intyget skickas inte till polisen.",
+      "source": {
+        "title": "Vapenlag (2026:408) 9 kap. 3 och 4 §§, vapenförordning (2026:409) 14 kap. 1 och 4 §§",
+        "url": "https://data.riksdagen.se/dokument/sfs-2026-408.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-01",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": ["testkort"],
+      "options": [
+        {
+          "id": "a",
+          "text": "Lånet får vara i högst två veckor"
+        },
+        {
+          "id": "b",
+          "text": "Har han eget tillstånd för ett vapen av samma typ behöver han inget lånetillstånd"
+        },
+        {
+          "id": "c",
+          "text": "Han ska kunna visa upp ett låneintyg från dig när han har vapnet med sig"
+        },
+        {
+          "id": "d",
+          "text": "Han får låna vapnet vidare till sin son, som jagar för sig själv"
+        },
+        {
+          "id": "e",
+          "text": "Lånet ska anmälas till Polismyndigheten före jakten"
+        },
+        {
+          "id": "f",
+          "text": "Du behöver inte se hans licens om ni känner varandra väl"
+        }
+      ],
+      "answers": ["a", "b", "c"]
+    },
+    {
+      "id": "AMM-BLYFRI",
+      "kind": "single",
+      "category": "jaktmedel",
+      "status": "verified",
+      "prompt": "Du går över till blyfri kula i din 6,5x55 inför älgjakten. Vilken är den lägsta kulvikt som kan ge klass 1 med blyfri kula?",
+      "explanation": "För blyfri kula räcker minst 7,7 gram, om anslagsenergin är minst 2 000 joule på 100 meter. För blykula gäller 9 gram och 2 700 joule, eller 10 gram och 2 000 joule. Kravet ändrades 1 augusti 2023 för att blyfritt ska fungera i fler vapen. Kontrollera att just din laddning når energin i ditt vapen.",
+      "source": {
+        "title": "Naturvårdsverkets föreskrifter NFS 2023:8, 1 kap. 5 §",
+        "url": "https://www.naturvardsverket.se/lagar-och-regler/foreskrifter-och-allmanna-rad/2023/nfs-20238/",
+        "type": "myndighet"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-09-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "ruleChanged": "2023",
+      "options": [
+        {
+          "id": "a",
+          "text": "7,7 gram"
+        },
+        {
+          "id": "b",
+          "text": "9 gram"
+        },
+        {
+          "id": "c",
+          "text": "10 gram"
+        },
+        {
+          "id": "d",
+          "text": "Blyfri kula kan aldrig bli klass 1"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "JKT-EFTERSOKSHUND",
+      "kind": "single",
+      "category": "eftersok",
+      "status": "verified",
+      "prompt": "Tre personer ska vakta på rådjur en kväll. Ingen av er har hund. Vad kräver jaktförordningen?",
+      "explanation": "Vid jakt efter björn, varg, järv, lo, älg, hjort, rådjur, mufflonfår eller vildsvin ska en hund som är särskilt tränad i att spåra upp skadat vilt kunna finnas på skottplatsen inom högst två timmar från påskjutningen. Hunden behöver inte vara din egen, men det ska vara ordnat innan jakten börjar.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 17 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "options": [
+        {
+          "id": "a",
+          "text": "Att en hund som är särskilt tränad för eftersök kan vara på skottplatsen inom högst två timmar"
+        },
+        {
+          "id": "b",
+          "text": "Att en eftersökshund finns med ute på jakten"
+        },
+        {
+          "id": "c",
+          "text": "Ingenting. Kravet gäller bara älg, björn och vildsvin"
+        },
+        {
+          "id": "d",
+          "text": "Att en hund kan vara på plats till nästa morgon"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "STA-VILT",
+      "kind": "sort",
+      "category": "eftersok",
+      "status": "verified",
+      "prompt": "Du hittar djuret dött i skogen. Är det statens vilt, som ska anmälas till polisen?",
+      "explanation": "Till statens vilt hör bland annat björn, varg, järv, lo, utter, örnar, falkar, glador, kärrhökar, fiskgjuse och flera ugglor, däribland berguv. Den som hittar ett sådant djur dött ska snarast anmäla det till Polismyndigheten. Duvhök och kattuggla står inte i listan. Älg och hjort som påträffas döda under fredningstid ska också anmälas, trots att de inte är statens vilt.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 33 och 36 §§",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": ["testkort"],
+      "buckets": [
+        {
+          "id": "1",
+          "label": "Statens vilt"
+        },
+        {
+          "id": "2",
+          "label": "Inte statens vilt"
+        }
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "Lodjur",
+          "bucket": "1"
+        },
+        {
+          "id": "b",
+          "text": "Utter",
+          "bucket": "1"
+        },
+        {
+          "id": "c",
+          "text": "Havsörn",
+          "bucket": "1"
+        },
+        {
+          "id": "d",
+          "text": "Berguv",
+          "bucket": "1"
+        },
+        {
+          "id": "e",
+          "text": "Pilgrimsfalk",
+          "bucket": "1"
+        },
+        {
+          "id": "f",
+          "text": "Rödräv",
+          "bucket": "2"
+        },
+        {
+          "id": "g",
+          "text": "Grävling",
+          "bucket": "2"
+        },
+        {
+          "id": "h",
+          "text": "Rådjur",
+          "bucket": "2"
+        },
+        {
+          "id": "i",
+          "text": "Duvhök",
+          "bucket": "2"
+        },
+        {
+          "id": "j",
+          "text": "Kattuggla",
+          "bucket": "2"
+        }
+      ]
+    },
+    {
+      "id": "AMM-BLYHAGEL",
+      "kind": "single",
+      "category": "jaktmedel",
+      "status": "verified",
+      "prompt": "Duvjakt på en stubbåker. Ditt pass ligger 60 meter från en våtmark som omfattas av blyhagelförbudet. Får du skjuta med blyhagel där?",
+      "explanation": "Det är förbjudet att avlossa blyhagel i eller inom 100 meter från en våtmark, oavsett vilket vilt du jagar och åt vilket håll du skjuter. Det är också förbjudet att ha med sig blyhagel vid skjutning i våtmark eller på väg till eller från sådan skjutning. EU-förbudet gäller sedan februari 2023 och omfattar större områden än det äldre svenska förbudet. Naturvårdsverket har kartstöd.",
+      "source": {
+        "title": "Naturvårdsverkets föreskrifter NFS 2023:8, 3 kap. 15 § (Reach, bilaga XVII), Naturvårdsverket",
+        "url": "https://www.naturvardsverket.se/amnesomraden/jakt-och-vilt/jakt/eu-forbud-blyhagel-vatmarker/",
+        "type": "myndighet"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-09-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "ruleChanged": "2023",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nej. Förbudet gäller all skjutning med blyhagel i eller inom 100 meter från våtmarken"
+        },
+        {
+          "id": "b",
+          "text": "Ja, förbudet gäller bara jakt på sjöfågel"
+        },
+        {
+          "id": "c",
+          "text": "Ja, så länge du skjuter i riktning bort från våtmarken"
+        },
+        {
+          "id": "d",
+          "text": "Ja, förbudet gäller bara ute i själva våtmarken"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "JKT-UNG",
+      "kind": "single",
+      "category": "jakt",
+      "status": "verified",
+      "prompt": "Din dotter är 16 år, saknar egen vapenlicens och ska jaga med ditt vapen under din uppsikt. Måste hon lösa statligt jaktkort?",
+      "explanation": "Den som jagar ska betala viltvårdsavgift, 400 kronor per jaktår. Avgift behöver inte betalas av den som vid jaktårets början, 1 juli, är under 18 år och inte har tillstånd att inneha skjutvapen för jakt. Vapnet får lånas ut till den som har fyllt 15 år om det används under din uppsikt.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 49 §, vapenlag (2026:408) 9 kap. 7 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-a"],
+      "packages": [],
+      "options": [
+        {
+          "id": "a",
+          "text": "Nej. Den som är under 18 år vid jaktårets början och saknar egen vapenlicens för jakt behöver inte betala viltvårdsavgift"
+        },
+        {
+          "id": "b",
+          "text": "Ja, alla som jagar ska ha jaktkort oavsett ålder"
+        },
+        {
+          "id": "c",
+          "text": "Ja, men till halv avgift"
+        },
+        {
+          "id": "d",
+          "text": "Nej, och hon behöver inte heller stå under uppsikt"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "VAP-GARDEROB",
+      "kind": "single",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "Du har jägarexamen och sex jaktvapen. Nu vill du söka licens på ett sjunde. Vad gäller sedan 1 juni 2026?",
+      "explanation": "Den som har jägarexamen anses ha behov av tio kompletta skjutvapen för jakt, eller stommar eller lådor till sådana vapen, om inte särskilda skäl talar mot det. Därutöver ingår två pipor för varje komplett vapen. Först över tio krävs ett mycket kvalificerat behov.",
+      "source": {
+        "title": "Vapenförordning (2026:409) 4 kap. 6 och 7 §§, Polismyndigheten",
+        "url": "https://polisen.se/tjanster-tillstand/vapen-regler-och-tillstand/nyheter-i-vapenlagstiftningen-fran-1-juni-2026/",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": [],
+      "ruleChanged": "2026",
+      "options": [
+        {
+          "id": "a",
+          "text": "Jägarexamen räcker normalt som behov för upp till tio kompletta jaktvapen"
+        },
+        {
+          "id": "b",
+          "text": "Från det sjunde vapnet måste du visa ett mycket kvalificerat behov"
+        },
+        {
+          "id": "c",
+          "text": "Gränsen är sex. Du måste sälja ett vapen först"
+        },
+        {
+          "id": "d",
+          "text": "Det finns ingen gräns för den som har jägarexamen"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "VAP-DAMPARLAS",
+      "kind": "truefalse",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "Sant eller falskt: Eftersom ljuddämparen inte kräver eget tillstånd får den ligga framme i jaktrummet när du inte är hemma.",
+      "explanation": "Ammunition och ljuddämpare ska förvaras under säkert lås eller på något annat lika betryggande sätt. Att tillståndskravet är borta ändrar inte förvaringskravet.",
+      "source": {
+        "title": "Vapenlag (2026:408) 12 kap. 2 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-2026-408.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-01",
+      "difficulty": 1,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": ["testkort"],
+      "answer": false
+    },
+    {
+      "id": "AMM-HELMANTEL",
+      "kind": "single",
+      "category": "jaktmedel",
+      "status": "verified",
+      "prompt": "Du har helmantlade kulor över från skjutbanan. På vilket av dessa vilt får de användas vid jakt?",
+      "explanation": "I klass 1 och klass 2 ska kulan vara konstruerad för att expandera. I klass 3 och klass 4 får kulan vara konstruerad på valfritt sätt. Rödräv får jagas med klass 3, medan rådjur kräver klass 2 och vildsvin och älg klass 1. Patronen måste fortfarande klara klassens krav på vikt och anslagsenergi.",
+      "source": {
+        "title": "Naturvårdsverkets föreskrifter NFS 2023:8, 1 kap. 5 § och 2 kap. 11 till 13 §§",
+        "url": "https://www.naturvardsverket.se/lagar-och-regler/foreskrifter-och-allmanna-rad/2023/nfs-20238/",
+        "type": "myndighet"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-09-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": ["testkort"],
+      "options": [
+        {
+          "id": "a",
+          "text": "Rödräv"
+        },
+        {
+          "id": "b",
+          "text": "Rådjur"
+        },
+        {
+          "id": "c",
+          "text": "Vildsvin"
+        },
+        {
+          "id": "d",
+          "text": "Älg"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "AMM-HALVAUTOMAT",
+      "kind": "sort",
+      "category": "jaktmedel",
+      "status": "verified",
+      "prompt": "Halvautomatiskt kulgevär. Hur många patroner får magasinet kunna laddas med vid jakt på respektive vilt?",
+      "explanation": "Två patroner i magasinet, plus en i patronläget, gäller vid jakt på varg, björn, lo, järv, sälar, myskoxe, bäver, utter, skogshare, skogsmård, iller och alla fåglar. För övriga arter får magasinet rymma fem patroner, plus en i patronläget. Skogsharen hör till den första gruppen, fältharen till den andra.",
+      "source": {
+        "title": "Naturvårdsverkets föreskrifter NFS 2023:8, 2 kap. 5 §",
+        "url": "https://www.naturvardsverket.se/lagar-och-regler/foreskrifter-och-allmanna-rad/2023/nfs-20238/",
+        "type": "myndighet"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-09-01",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": [],
+      "buckets": [
+        {
+          "id": "1",
+          "label": "Högst 2 i magasinet"
+        },
+        {
+          "id": "2",
+          "label": "Högst 5 i magasinet"
+        }
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "Björn",
+          "bucket": "1"
+        },
+        {
+          "id": "b",
+          "text": "Bäver",
+          "bucket": "1"
+        },
+        {
+          "id": "c",
+          "text": "Skogshare",
+          "bucket": "1"
+        },
+        {
+          "id": "d",
+          "text": "Tjäder",
+          "bucket": "1"
+        },
+        {
+          "id": "e",
+          "text": "Älg",
+          "bucket": "2"
+        },
+        {
+          "id": "f",
+          "text": "Vildsvin",
+          "bucket": "2"
+        },
+        {
+          "id": "g",
+          "text": "Rådjur",
+          "bucket": "2"
+        },
+        {
+          "id": "h",
+          "text": "Fälthare",
+          "bucket": "2"
+        }
+      ]
+    },
+    {
+      "id": "VAP-HOSANNAN",
+      "kind": "single",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "Du ska arbeta utomlands i sex månader. Din bror har egen licens på studsare och ett säkerhetsskåp. Får han förvara dina studsare under tiden?",
+      "explanation": "Att lämna över vapen till någon annan för förvaring kräver tillstånd. Anmälan räcker bara när du själv förvarar vapnen på en plats du har tillgång till. Tillstånd behövs inte i de fall där ett vanligt lån hade varit tillåtet, men ett lån får vara högst två veckor, så det hjälper inte här.",
+      "source": {
+        "title": "Vapenlag (2026:408) 12 kap. 4 § och 9 kap. 3 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-2026-408.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-01",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": [],
+      "ruleChanged": "2026",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ja, men först efter tillstånd från Polismyndigheten"
+        },
+        {
+          "id": "b",
+          "text": "Ja, det räcker att du anmäler det till Polismyndigheten"
+        },
+        {
+          "id": "c",
+          "text": "Ja, utan vidare, eftersom han har licens på samma vapentyp"
+        },
+        {
+          "id": "d",
+          "text": "Nej, vapen får aldrig förvaras hos någon annan"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "VAP-PAPPER",
+      "kind": "multi",
+      "category": "vapen",
+      "status": "verified",
+      "prompt": "En polispatrull stannar vid samlingsplatsen och vill kontrollera dig. Du har din egen studsare med dig. Vad ska du kunna visa upp?",
+      "explanation": "Den som jagar ska ha med sig sitt jaktkort och visa det på uppmaning. Den som medför ett vapen ska kunna visa bevis om innehavstillstånd. För jaktvapen går det i stället att visa ett jaktkort med anteckning om att licensen har visats upp, gjord av en polistjänsteman eller två trovärdiga personer.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 52 §, vapenförordning (2026:409) 14 kap. 3 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-2026-409.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-01",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": ["testkort"],
+      "options": [
+        {
+          "id": "a",
+          "text": "Statligt jaktkort"
+        },
+        {
+          "id": "b",
+          "text": "Bevis om innehavstillstånd för vapnet, alltså licensen"
+        },
+        {
+          "id": "c",
+          "text": "Intyg på avlagd jägarexamen"
+        },
+        {
+          "id": "d",
+          "text": "Medlemskort i en jägarorganisation"
+        },
+        {
+          "id": "e",
+          "text": "Kvitto på vapenköpet"
+        }
+      ],
+      "answers": ["a", "b"]
+    },
+    {
+      "id": "JKT-DRONARE",
+      "kind": "single",
+      "category": "jakt",
+      "status": "verified",
+      "prompt": "Jaktledaren vill skicka upp en drönare med värmekamera för att se var älgarna står innan drevet släpps. Är det tillåtet?",
+      "explanation": "Jakt får inte ske från motordrivna fortskaffningsmedel, och sådana eller andra motordrivna anordningar får inte heller användas för att söka efter, spåra eller förfölja vilt. Att söka efter vilt för att fälla det räknas som jakt. Ett förslag från 2024 om att tillåta drönare vid vildsvinsjakt har inte lett till någon ändring i jaktförordningen.",
+      "source": {
+        "title": "Jaktlag (1987:259) 2 och 31 §§",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-259.text",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": ["testkort"],
+      "options": [
+        {
+          "id": "a",
+          "text": "Nej. Motordrivna anordningar får inte användas för att söka efter vilt vid jakt"
+        },
+        {
+          "id": "b",
+          "text": "Ja, om drönaren har landat innan första skottet går"
+        },
+        {
+          "id": "c",
+          "text": "Ja, om markägaren har godkänt det"
+        },
+        {
+          "id": "d",
+          "text": "Ja, förbudet gäller bara att skjuta från fordon"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "JKT-APPORT",
+      "kind": "sort",
+      "category": "jakt",
+      "status": "verified",
+      "prompt": "Jakt från land, på bar mark, mitt på dagen. Vid vilken jakt måste en hund som kan apportera eller markera fälld fågel vara med?",
+      "explanation": "Vid jakt efter ringduva, gäss och änder ska en hund som kan apportera eller markera nedskjuten fågel vara med. Vid jakt efter övrig fågel gäller kravet bara från solens nedgång till en timme före solens uppgång. Kravet gäller inte på snötäckt mark, från båt i öppet vatten eller vid havskust med vettar. Ringduvan är den som oftast glöms.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 17 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": [],
+      "buckets": [
+        {
+          "id": "1",
+          "label": "Hund ska vara med"
+        },
+        {
+          "id": "2",
+          "label": "Inget krav på dagen"
+        }
+      ],
+      "items": [
+        {
+          "id": "a",
+          "text": "Gräsand",
+          "bucket": "1"
+        },
+        {
+          "id": "b",
+          "text": "Grågås",
+          "bucket": "1"
+        },
+        {
+          "id": "c",
+          "text": "Ringduva",
+          "bucket": "1"
+        },
+        {
+          "id": "d",
+          "text": "Fasan",
+          "bucket": "2"
+        },
+        {
+          "id": "e",
+          "text": "Orre",
+          "bucket": "2"
+        },
+        {
+          "id": "f",
+          "text": "Kråka",
+          "bucket": "2"
+        }
+      ]
+    },
+    {
+      "id": "MRK-TERMISK",
+      "kind": "single",
+      "category": "jaktmedel",
+      "status": "verified",
+      "prompt": "Du jagar vildsvin och vill använda termiskt sikte på studsaren. Var är det tillåtet?",
+      "explanation": "Vid jakt efter vildsvin får bildförstärkare, värmekamera och rörlig belysning användas i nära anslutning till vapnet. Termiska sikten får dock bara användas i öppen terräng eller vid åtelplatser.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 14 a §, NFS 2023:8, 2 kap. 9 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": [],
+      "options": [
+        {
+          "id": "a",
+          "text": "Vid jakt i öppen terräng eller vid åtelplats"
+        },
+        {
+          "id": "b",
+          "text": "Överallt där vildsvin får jagas"
+        },
+        {
+          "id": "c",
+          "text": "Bara vid åtelplats"
+        },
+        {
+          "id": "d",
+          "text": "Ingenstans. Termiskt sikte får bara användas vid eftersök"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "EFT-AVLIVA",
+      "kind": "single",
+      "category": "eftersok",
+      "status": "verified",
+      "prompt": "På en promenad utanför jakttid hittar du ett rådjur med två brutna ben. Det ligger på grannens jaktmark. Vad säger jaktlagen?",
+      "explanation": "Om ett frilevande vilt påträffas så skadat att det snarast bör avlivas av djurskyddsskäl får var och en avliva det, även om det är fredat och även på någon annans jaktmark. Regeln står sedan 1 juli 2026 i jaktlagen. Samtidigt fick jakträttshavaren rätt att söka efter, spåra och förfölja ett sådant djur. Gäller det statens vilt, eller älg och hjort som är fredade, ska händelsen anmälas till Polismyndigheten.",
+      "source": {
+        "title": "Jaktlag (1987:259) 9 a och 9 b §§, jaktförordning (1987:905) 36 §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-259.text",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": [],
+      "ruleChanged": "2026",
+      "options": [
+        {
+          "id": "a",
+          "text": "Var och en får avliva ett vilt som är så skadat att det snarast bör avlivas, även om det är fredat och ligger på någon annans jaktmark"
+        },
+        {
+          "id": "b",
+          "text": "Bara jakträttshavaren på marken får avliva djuret"
+        },
+        {
+          "id": "c",
+          "text": "Bara polisen eller en eftersöksjägare får avliva djuret"
+        },
+        {
+          "id": "d",
+          "text": "Du får avliva det först när jakttiden på rådjur har börjat"
+        }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "TID-ORDNA",
+      "kind": "order",
+      "category": "jakt",
+      "status": "verified",
+      "prompt": "Fyra tidsgränser ur jaktförordningen. Ordna dem från kortast till längst.",
+      "explanation": "En minut: motorn ska ha varit avstängd minst så länge innan jakt från båt. Två timmar: eftersökshunden på skottplatsen. Två veckor: anmälan av fälld älg, räknat från att djuret fälldes. Ett jaktår: jaktkortet gäller från 1 juli till 30 juni.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 20, 17, 5 a och 49 §§",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 3,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": ["testkort"],
+      "items": [
+        {
+          "id": "a",
+          "text": "Så länge ska båtmotorn ha varit avstängd innan du får jaga från båten"
+        },
+        {
+          "id": "b",
+          "text": "Inom den tiden ska en eftersökshund kunna vara på skottplatsen"
+        },
+        {
+          "id": "c",
+          "text": "Inom den tiden ska en fälld älg anmälas till länsstyrelsen"
+        },
+        {
+          "id": "d",
+          "text": "Så länge gäller ett löst statligt jaktkort"
+        }
+      ],
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "ROV-ANMALAN",
+      "kind": "single",
+      "category": "jakt",
+      "status": "verified",
+      "prompt": "Licensjakt på björn. Du skjuter, björnen tecknar och försvinner in i skogen. Vad gäller för anmälan?",
+      "explanation": "Den som vid tillåten jakt har fällt eller påskjutit björn, varg, järv eller lo ska anmäla det till länsstyrelsen utan dröjsmål och senast samma dag. Det gäller alltså redan vid påskjutning, inte bara när djuret är fällt. Länsstyrelsens jaktbeslut kan innehålla snävare villkor.",
+      "source": {
+        "title": "Jaktförordning (1987:905) 5 b §",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-23",
+      "expiresAt": "2027-06-30",
+      "difficulty": 2,
+      "safetyCritical": false,
+      "tags": ["testversion-b"],
+      "packages": [],
+      "options": [
+        {
+          "id": "a",
+          "text": "Påskjutningen ska anmälas till länsstyrelsen utan dröjsmål och senast samma dag"
+        },
+        {
+          "id": "b",
+          "text": "Anmälan görs först om björnen hittas död"
+        },
+        {
+          "id": "c",
+          "text": "Anmälan ska göras inom två veckor, som för älg"
+        },
+        {
+          "id": "d",
+          "text": "Anmälan görs till Polismyndigheten inom ett dygn"
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}
