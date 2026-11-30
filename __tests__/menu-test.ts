@@ -9,9 +9,9 @@ describe('Menyn', () => {
     expect(new Set(menu.map((m) => m.name)).size).toBe(menu.length);
   });
 
-  it('varje flik har en skärm i src/app/(tabs)', () => {
+  it('varje flik har en mapp med index.tsx i src/app/(tabs)', () => {
     for (const item of menu) {
-      const file = join(__dirname, '..', 'src', 'app', '(tabs)', `${item.name}.tsx`);
+      const file = join(__dirname, '..', 'src', 'app', '(tabs)', item.name, 'index.tsx');
       expect(existsSync(file)).toBe(true);
     }
   });
