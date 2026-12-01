@@ -23,7 +23,7 @@ Allt styrs av profilen `test1` (`src/config/profile.ts` och `src/config/features
 2. **Byt databaslösenordet** om det har delats någonstans: Project Settings → Database.
 3. **Publicera:** `npm run deploy:test1`. Testlänken blir https://jaktappen--test1.expo.app.
 4. **Prova själv** på telefonen: intro, tre kort, en runda, feedback. Kontrollera i Supabase → Table Editor att svaret kom in.
-5. **Frys versionen:** `git tag test1 && git push origin test1`.
+5. **Frys versionen:** `git tag -a v0.3.0-test1 -m "Test1" && git push origin refs/tags/v0.3.0-test1` (gjort 2026-12-01).
 6. Skicka utskicket nedan.
 
 ## Utskick
