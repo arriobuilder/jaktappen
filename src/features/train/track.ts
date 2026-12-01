@@ -1,16 +1,24 @@
+import { track as send, type AnalyticsEventName, type AnalyticsProps } from '@/services';
+
 /**
- * Mätning för Träna. Tom tills mätningstjänsten finns (byggs av ett annat område).
- * Händelser sparas i minnet så att de kan läsas i tester och skickas vidare senare.
+ * Mätning för Träna. Skickas till mätningstjänsten (@/services), och sparas även i minnet
+ * så att tester kan läsa vad som mättes. Skicka aldrig fritext eller personuppgifter.
  */
+export type TrainEventName = Extract<
+  AnalyticsEventName,
+  'round_started' | 'card_answered' | 'round_completed' | 'more_of_answered' | 'intro_completed'
+>;
+
 export interface TrackEvent {
-  name: string;
-  props?: Record<string, unknown>;
+  name: TrainEventName;
+  props: AnalyticsProps;
 }
 
 const events: TrackEvent[] = [];
 
-export function track(name: string, props?: Record<string, unknown>): void {
+export function track(name: TrainEventName, props: AnalyticsProps = {}): void {
   events.push({ name, props });
+  send(name, props);
 }
 
 export function trackedEvents(): readonly TrackEvent[] {

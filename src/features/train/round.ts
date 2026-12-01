@@ -3,9 +3,11 @@ import { content } from '@/content';
 import { CARD_KINDS, type Card, type CategoryId } from '@/content/types';
 
 export const ROUND_SIZE = 5;
+/** Första rundan i Test1: tre kort av olika sort. */
+export const INTRO_SIZE = 3;
 export const ALL_FORMATS_PACKAGE = 'testkort';
 
-export type RoundMode = 'mixed' | 'all-formats' | 'saved' | 'package';
+export type RoundMode = 'mixed' | 'all-formats' | 'saved' | 'package' | 'intro';
 
 export interface RoundRequest {
   mode: RoundMode;
@@ -42,6 +44,17 @@ export async function buildRound(req: RoundRequest): Promise<Card[]> {
       if (!req.packageId) return [];
       const cards = await content.getCardsForPackage(req.packageId);
       return cards.filter((c) => kinds.includes(c.kind));
+    }
+    case 'intro': {
+      // Granskade kort, ett per sort, från sorter som är på.
+      const cards = await content.getCards({ kinds, status: ['verified'] });
+      const picked: Card[] = [];
+      for (const card of shuffle(cards)) {
+        if (picked.some((c) => c.kind === card.kind)) continue;
+        picked.push(card);
+        if (picked.length === INTRO_SIZE) break;
+      }
+      return picked;
     }
     case 'mixed': {
       const cards = await content.getCards({ categories: req.categories, kinds });

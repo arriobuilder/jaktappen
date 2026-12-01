@@ -8,6 +8,13 @@ import { menu } from '../src/navigation/menu';
  * Fångar ungefär hälften av alla WCAG-fel. Resten kräver manuell genomgång
  * med skärmläsare (VoiceOver, TalkBack), se docs/tillganglighet.md.
  */
+// I Test1-bygget visas en introduktion vid första start. Testerna börjar som en återkommande besökare.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('jaktappen:test1.introSeen', 'true');
+  });
+});
+
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 
 for (const item of menu) {
@@ -40,6 +47,9 @@ const pages = [
   '/pass',
   '/kalender',
   '/installningar',
+  '/valkommen',
+  '/feedback',
+  '/integritet',
 ];
 
 for (const path of pages) {

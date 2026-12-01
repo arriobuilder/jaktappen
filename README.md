@@ -28,14 +28,14 @@ CI kör kontroller, tillgänglighet och säkerhet vid varje push och PR. En PR f
 
 ## Appen
 
-| Flik eller sida | Innehåll |
-| --- | --- |
-| Hem | Dagens fråga (riktigt kort), dagens art, inför jakten, genvägar |
-| Träna | Rundor med alla kortsorter, kategorier, sparade frågor, facit med källa |
-| Inför | Paket med redo-mätare, checklistor, uppskjutningslogg, Nytt i år, Året runt |
-| Slå upp | Sök, kategorier, artiklar, ordlista |
-| Laget | Mitt lag, duell, topplista, jaktledarens paket, bjud in, Nytt |
-| På pass, Jaktkalender, Inställningar | Position, soltider, väntklocka, kalender, anonymt id, brytare |
+| Flik eller sida                      | Innehåll                                                                    |
+| ------------------------------------ | --------------------------------------------------------------------------- |
+| Hem                                  | Dagens fråga (riktigt kort), dagens art, inför jakten, genvägar             |
+| Träna                                | Rundor med alla kortsorter, kategorier, sparade frågor, facit med källa     |
+| Inför                                | Paket med redo-mätare, checklistor, uppskjutningslogg, Nytt i år, Året runt |
+| Slå upp                              | Sök, kategorier, artiklar, ordlista                                         |
+| Laget                                | Mitt lag, duell, topplista, jaktledarens paket, bjud in, Nytt               |
+| På pass, Jaktkalender, Inställningar | Position, soltider, väntklocka, kalender, anonymt id, brytare               |
 
 ## Dokumentation
 

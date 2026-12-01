@@ -166,6 +166,7 @@ export function SettingsScreen({
         <AppText variant="bodyStrong">{tx.about.licenses}</AppText>
         <AppText tone="muted">{tx.about.font}</AppText>
         <TextLink href="/installningar/tillganglighet" label={tx.about.accessibility} />
+        <TextLink href="/integritet" label={t.test1.welcome.privacyLink} />
       </Card>
 
       {isEnabled('dev.menu') && <DevSection />}

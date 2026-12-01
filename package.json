@@ -17,7 +17,9 @@
     "test:a11y": "playwright test",
     "mock:report": "node scripts/mock-report.mjs",
     "regler:bevaka": "node scripts/regelbevakning/bevaka.mjs",
-    "bilder:licens": "node scripts/bildlicenser/kontrollera.mjs"
+    "bilder:licens": "node scripts/bildlicenser/kontrollera.mjs",
+    "build:web:test1": "EXPO_PUBLIC_PROFILE=test1 expo export --platform web",
+    "deploy:test1": "npm run build:web:test1 && npx eas-cli@latest deploy --non-interactive --alias test1"
   },
   "dependencies": {
     "@expo-google-fonts/schibsted-grotesk": "^0.4.2",
