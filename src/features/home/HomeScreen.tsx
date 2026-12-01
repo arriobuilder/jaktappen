@@ -18,10 +18,13 @@ import {
 } from '@/components';
 import { isEnabled } from '@/config/features';
 import { PackageMeter } from '@/features/prepare/components/PackageMeter';
+import { useFeedbackSent } from '@/features/test1/store';
 import { formatDayHeading, greetingFor } from '@/lib/date';
 import { t } from '@/text';
 import { useTheme } from '@/theme';
 
+import { IdeasSection } from './components/IdeasSection';
+import { Test1Card } from './components/Test1Card';
 import {
   getDailyQuestion,
   getDailySpecies,
@@ -47,6 +50,12 @@ export function HomeScreen({ now = new Date() }: { now?: Date }) {
   const species = useAsync(() => getDailySpecies(now), [day]);
   const packages = getHomePackages();
   const streak = getStreakWeeks();
+  const feedback = isEnabled('test1.feedback');
+  const feedbackSent = useFeedbackSent();
+  // Låtsasinnehåll på Hem: dagens art, paketen, rutorna och veckor i rad.
+  // Veckor i rad visas bara när annat låtsasinnehåll också syns, så att märkningen stämmer.
+  const mockVisible =
+    isEnabled('home.dailySpecies') || isEnabled('home.prepare') || isEnabled('home.tiles');
 
   return (
     <Screen>
@@ -59,12 +68,14 @@ export function HomeScreen({ now = new Date() }: { now?: Date }) {
             {greetingFor(now)}
           </AppText>
         </View>
-        <View style={{ paddingBottom: theme.space.xxs }}>
-          <Row gap={theme.space.xs + 1}>
-            <Dot />
-            <AppText variant="label">{t.home.streak(streak)}</AppText>
-          </Row>
-        </View>
+        {mockVisible && (
+          <View style={{ paddingBottom: theme.space.xxs }}>
+            <Row gap={theme.space.xs + 1}>
+              <Dot />
+              <AppText variant="label">{t.home.streak(streak)}</AppText>
+            </Row>
+          </View>
+        )}
       </Row>
 
       <MascotSlot place="home" />
@@ -90,6 +101,8 @@ export function HomeScreen({ now = new Date() }: { now?: Date }) {
           />
         </Card>
       )}
+
+      {feedback && <Test1Card feedbackSent={feedbackSent === true} />}
 
       {isEnabled('home.dailySpecies') && species && <DailySpeciesCard species={species} />}
 
@@ -137,11 +150,13 @@ export function HomeScreen({ now = new Date() }: { now?: Date }) {
         </View>
       )}
 
+      {feedback && <IdeasSection />}
+
       <View style={{ alignSelf: 'flex-start' }}>
         <TextLink href={routes.settings} label={t.home.settings} />
       </View>
 
-      <MockNotice />
+      {mockVisible && <MockNotice />}
     </Screen>
   );
 }

@@ -7,6 +7,10 @@ import { HomeScreen } from '@/features/home/HomeScreen';
 import { mockHome } from '@/mock/home';
 import { t } from '@/text';
 
+/** Länkens namn kommer från innehållet: rubriken först, sedan texten. */
+const nameStartingWith = (title: string) =>
+  new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+
 const now = new Date(2026, 10, 30, 9, 0);
 
 describe('Hem, avsnitt', () => {
@@ -38,7 +42,7 @@ describe('Hem, avsnitt', () => {
     await renderRouter({ index: () => <HomeScreen now={now} /> });
     const tiles = t.home.tiles;
     for (const tile of [tiles.newThisYear, tiles.yearRound, tiles.pass, tiles.calendar]) {
-      expect(screen.getByRole('link', { name: `${tile.title}. ${tile.text}` })).toBeTruthy();
+      expect(screen.getByRole('link', { name: nameStartingWith(tile.title) })).toBeTruthy();
     }
     expect(screen.getByText(t.mock.notice)).toBeTruthy();
   });
@@ -53,7 +57,7 @@ describe('Hem, avsnitt', () => {
     );
     const user = userEvent.setup();
     const tile = t.home.tiles.newThisYear;
-    await user.press(screen.getByRole('link', { name: `${tile.title}. ${tile.text}` }));
+    await user.press(screen.getByRole('link', { name: nameStartingWith(tile.title) }));
     expect(screen).toHavePathname('/infor/nytt');
   });
 });

@@ -49,7 +49,7 @@ describe('Träna', () => {
     expect(screen.getByRole('header', { name: t.train.moreOfQuestion })).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('checkbox', { name: t.train.kinds.sort }));
-    expect(trackedEvents().some((e) => e.name === 'train.moreOf')).toBe(true);
+    expect(trackedEvents().some((e) => e.name === 'more_of_answered')).toBe(true);
     expect(screen.getByText(t.train.moreOfThanks)).toBeTruthy();
   });
 

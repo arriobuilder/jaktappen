@@ -26,7 +26,6 @@ export function Tile({
     <Link href={href} asChild>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={`${title}. ${text}`}
         style={StyleSheet.flatten([
           {
             flexBasis: '45%',

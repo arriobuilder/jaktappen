@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { AppText, Badge, Button, EmptyState, Meter, Row, Screen } from '@/components';
@@ -26,6 +26,8 @@ export function RoundScreen({ request }: { request: RoundRequest }) {
   const [results, setResults] = useState<Record<string, CardResult>>({});
   const [done, setDone] = useState(false);
   const saved = useSaved();
+  // När kortet visades, för tiden per kort.
+  const shownAt = useRef(0);
   const key = JSON.stringify({ ...request, shuffle: undefined });
 
   useEffect(() => {
@@ -36,7 +38,8 @@ export function RoundScreen({ request }: { request: RoundRequest }) {
       setIndex(0);
       setResults({});
       setDone(false);
-      track('train.round.start', { mode: request.mode, cards: c.map((x) => x.id) });
+      shownAt.current = Date.now();
+      track('round_started', { mode: request.mode, count: c.length });
     });
     return () => {
       alive = false;
@@ -61,10 +64,13 @@ export function RoundScreen({ request }: { request: RoundRequest }) {
       <RoundSummary
         cards={cards}
         results={results}
+        mode={request.mode}
         onAgain={() => {
           setIndex(0);
           setResults({});
           setDone(false);
+          shownAt.current = Date.now();
+          track('round_started', { mode: request.mode, count: cards.length });
         }}
       />
     );
@@ -78,13 +84,26 @@ export function RoundScreen({ request }: { request: RoundRequest }) {
 
   const answer = (r: CardResult) => {
     setResults((prev) => ({ ...prev, [card.id]: r }));
-    track('train.card.answer', { cardId: r.cardId, kind: r.kind, correct: r.correct });
+    track('card_answered', {
+      cardId: r.cardId,
+      kind: r.kind,
+      category: card.category,
+      correct: r.correct,
+      ms: Math.max(0, Date.now() - shownAt.current),
+    });
   };
   const next = () => {
     if (isLast) {
       setDone(true);
-      track('train.round.done', { answered: Object.keys(results).length, total });
-    } else setIndex((i) => i + 1);
+      const scored = Object.values(results).filter((r) => r.correct !== null);
+      track('round_completed', {
+        correct: scored.filter((r) => r.correct).length,
+        total,
+      });
+    } else {
+      setIndex((i) => i + 1);
+      shownAt.current = Date.now();
+    }
   };
 
   return (

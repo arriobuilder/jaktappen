@@ -1,5 +1,6 @@
-import { Stack } from 'expo-router';
+import { AreaStack } from '@/features/ideas';
 
+/** När området är av visas idéskärmen, och undersidor leds till startsidan. */
 export default function Layout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return <AreaStack area="prepare" />;
 }

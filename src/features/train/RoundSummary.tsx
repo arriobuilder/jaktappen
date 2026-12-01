@@ -13,10 +13,12 @@ import {
   SectionHeader,
 } from '@/components';
 import { kindLabel, type CardResult } from '@/cards';
+import { isEnabled } from '@/config/features';
 import type { Card, CardKind } from '@/content/types';
 import { t } from '@/text';
 import { useTheme } from '@/theme';
 
+import type { RoundMode } from './round';
 import { track } from './track';
 
 /** Svar på frågan efter rundan. I minnet tills lagringen finns. */
@@ -54,12 +56,16 @@ export function RoundSummary({
   cards,
   results,
   onAgain,
+  mode,
 }: {
   cards: Card[];
   results: Record<string, CardResult>;
   onAgain: () => void;
+  mode?: RoundMode;
 }) {
   const theme = useTheme();
+  const feedback = isEnabled('test1.feedback');
+  const intro = mode === 'intro';
   const { right, scored, perKind } = summarize(cards, results);
   const [wanted, setWanted] = useState<CardKind[]>([]);
 
@@ -67,7 +73,7 @@ export function RoundSummary({
     const next = wanted.includes(kind) ? wanted.filter((k) => k !== kind) : [...wanted, kind];
     setWanted(next);
     formatPreferences.push(next);
-    track('train.moreOf', { kinds: next });
+    track('more_of_answered', { kinds: next.join(',') });
   };
 
   return (
@@ -77,7 +83,17 @@ export function RoundSummary({
           {t.train.summaryTitle}
         </AppText>
         <AppText variant="title">{t.train.summaryScore(right, scored)}</AppText>
+        {intro && feedback && <AppText>{t.test1.intro.summaryLead}</AppText>}
       </View>
+
+      {feedback && (
+        <Button
+          label={t.test1.feedbackButton}
+          href="/feedback"
+          size="lg"
+          variant={intro ? 'primary' : 'secondary'}
+        />
+      )}
 
       <View style={{ gap: theme.space.md }}>
         <SectionHeader title={t.train.summaryPerFormat} />
@@ -115,8 +131,14 @@ export function RoundSummary({
       </View>
 
       <View style={{ gap: theme.space.md }}>
-        <Button label={t.train.again} onPress={onAgain} size="lg" />
-        <Button label={t.train.backToTrain} href="/trana" variant="secondary" />
+        {intro ? (
+          <Button label={t.test1.intro.trainMore} href="/trana" variant="secondary" />
+        ) : (
+          <>
+            <Button label={t.train.again} onPress={onAgain} size="lg" />
+            <Button label={t.train.backToTrain} href="/trana" variant="secondary" />
+          </>
+        )}
       </View>
     </Screen>
   );

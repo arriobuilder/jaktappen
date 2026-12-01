@@ -6,6 +6,8 @@
 | Veta hur vi arbetar (tester, granskning, säkerhet, release) | [praxis/](praxis/README.md) |
 | Se varför något är byggt som det är | [beslut/](beslut/README.md) |
 | Kontrollera tillgänglighet | [tillganglighet.md](tillganglighet.md) |
+| Se vart vi är på väg | [fardplan.md](fardplan.md) |
+| Förbereda och följa upp Test1 | [test1.md](test1.md) |
 | Läsa planeringsunderlaget | [underlag/](underlag/) |
 
 ## Underlag från planeringen
