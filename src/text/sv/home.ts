@@ -1,0 +1,26 @@
+export const home = {
+  dailyQuestion: 'Dagens fråga',
+  answer: 'Svara',
+  loading: 'Hämtar …',
+  prepare: 'Inför jakten',
+  allPackages: 'Alla paket',
+  newThisYear: 'Nytt i år',
+  yearRound: 'Året runt',
+  streak: (weeks: number) => (weeks === 1 ? '1 vecka i rad' : `${weeks} veckor i rad`),
+  ready: (percent: number) => `${percent} % redo`,
+  notStarted: 'Inte börjat',
+  dailySpecies: {
+    title: 'Dagens art',
+    imageMissing: 'Bild saknas',
+    imageLabel: (name: string) => `Bildplats för ${name}. Bild saknas.`,
+    textMissing: 'Text saknas',
+  },
+  tiles: {
+    heading: 'Genvägar',
+    newThisYear: { title: 'Nytt i år', text: 'Exempel: ändringar i år' },
+    yearRound: { title: 'Året runt', text: 'Vad kan du göra nu?' },
+    pass: { title: 'På pass', text: 'Stöd när du sitter på pass' },
+    calendar: { title: 'Jaktkalender', text: 'Dina jaktdagar' },
+  },
+  settings: 'Inställningar',
+} as const;

@@ -1,0 +1,254 @@
+{
+  "origin": "docs/underlag/2026-11-30-testkort-format.md",
+  "cards": [
+    {
+      "id": "T-SUGGA-SANT",
+      "kind": "truefalse",
+      "category": "jakt",
+      "status": "verified",
+      "prompt": "Sant eller falskt: En sugga som följs av små randiga kultingar får fällas under den allmänna jakttiden på vildsvin.",
+      "explanation": "Allmän jakttid gäller vildsvin utom sugga som följs av randiga eller bruna små kultingar.",
+      "source": {
+        "title": "Jaktförordning (1987:905) bilaga 1",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-30",
+      "tags": [],
+      "packages": ["testkort"],
+      "answer": false
+    },
+    {
+      "id": "T-SKJUT-SUGGA",
+      "kind": "shoot-or-not",
+      "category": "jakt",
+      "status": "needs-media",
+      "prompt": "Vildsvinsjakt i november. Det här kommer ut på åteln. Skjuter du det stora djuret?",
+      "explanation": "Allmän jakttid gäller vildsvin utom sugga som följs av randiga eller bruna små kultingar.",
+      "source": {
+        "title": "Jaktförordning (1987:905) bilaga 1",
+        "url": "https://data.riksdagen.se/dokument/sfs-1987-905.html",
+        "type": "lag"
+      },
+      "reviewedAt": "2026-11-30",
+      "tags": [],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:Sus scrofa LC0074.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sus_scrofa_LC0074.jpg",
+        "license": null,
+        "author": "Jörg Hempel",
+        "licenseVerified": false
+      },
+      "answer": "hold"
+    },
+    {
+      "id": "T-ART-MARDHUND",
+      "kind": "image-choice",
+      "category": "vilt",
+      "status": "needs-media",
+      "prompt": "Vilket djur är det?",
+      "explanation": "",
+      "source": { "title": "Bilden" },
+      "reviewedAt": "2026-11-30",
+      "tags": [],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:Nyctereutes procyonoides 16072008.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nyctereutes_procyonoides_16072008.jpg",
+        "license": null,
+        "author": "Jukka A. Lång",
+        "licenseVerified": false
+      },
+      "options": [
+        { "id": "a", "text": "Mårdhund" },
+        { "id": "b", "text": "Grävling" },
+        { "id": "c", "text": "Tvättbjörn" },
+        { "id": "d", "text": "Järv" }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "T-ART-GRAVLING",
+      "kind": "image-choice",
+      "category": "vilt",
+      "status": "needs-media",
+      "prompt": "Vilket djur är det?",
+      "explanation": "",
+      "source": { "title": "Bilden" },
+      "reviewedAt": "2026-11-30",
+      "tags": [],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:European Badger - Meles meles (51195321848).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:European_Badger_-_Meles_meles_(51195321848).jpg",
+        "license": null,
+        "author": "caroline legg",
+        "licenseVerified": false
+      },
+      "options": [
+        { "id": "a", "text": "Grävling" },
+        { "id": "b", "text": "Mårdhund" },
+        { "id": "c", "text": "Tvättbjörn" },
+        { "id": "d", "text": "Järv" }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "T-ART-DOVHJORT",
+      "kind": "image-choice",
+      "category": "vilt",
+      "status": "needs-media",
+      "prompt": "Vilket hjortdjur är det?",
+      "explanation": "",
+      "source": { "title": "Bilden" },
+      "reviewedAt": "2026-11-30",
+      "tags": [],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:Fallow Deer (Dama dama).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fallow_Deer_(Dama_dama).jpg",
+        "license": null,
+        "author": "Michael Gäbler",
+        "licenseVerified": false
+      },
+      "options": [
+        { "id": "a", "text": "Dovhjort" },
+        { "id": "b", "text": "Rådjur" },
+        { "id": "c", "text": "Kronhjort" },
+        { "id": "d", "text": "Älg" }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "T-ART-ORRE",
+      "kind": "image-choice",
+      "category": "vilt",
+      "status": "needs-media",
+      "prompt": "Vilken fågel är det?",
+      "explanation": "",
+      "source": { "title": "Bilden" },
+      "reviewedAt": "2026-11-30",
+      "tags": [],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:Lyrurus tetrix lekking Sweden.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyrurus_tetrix_lekking_Sweden.jpg",
+        "license": null,
+        "author": "Billy Lindblom",
+        "licenseVerified": false
+      },
+      "options": [
+        { "id": "a", "text": "Orre" },
+        { "id": "b", "text": "Tjäder" },
+        { "id": "c", "text": "Ripa" },
+        { "id": "d", "text": "Järpe" }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "T-KON-RABOCK",
+      "kind": "image-choice",
+      "category": "vilt",
+      "status": "needs-media",
+      "prompt": "Bock eller get?",
+      "explanation": "",
+      "source": { "title": "Bilden, granskas" },
+      "reviewedAt": "2026-11-30",
+      "tags": ["granskas-av-instruktor"],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:Roe deer (Capreolus capreolus) young male Cumnor 2.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roe_deer_(Capreolus_capreolus)_young_male_Cumnor_2.jpg",
+        "license": null,
+        "author": "Sharp Photography",
+        "licenseVerified": false
+      },
+      "options": [
+        { "id": "a", "text": "Bock" },
+        { "id": "b", "text": "Get" }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "T-ALDER-ALGKO",
+      "kind": "image-choice",
+      "category": "vilt",
+      "status": "needs-media",
+      "prompt": "Vad ser du?",
+      "explanation": "",
+      "source": { "title": "Bilden, granskas" },
+      "reviewedAt": "2026-11-30",
+      "tags": ["granskas-av-instruktor"],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:Eland - Elk - Moose - Alces alces 5.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eland_-_Elk_-_Moose_-_Alces_alces_5.jpg",
+        "license": null,
+        "author": "Bouke ten Cate",
+        "licenseVerified": false
+      },
+      "options": [
+        { "id": "a", "text": "Ko med kalv" },
+        { "id": "b", "text": "Två vuxna kor" },
+        { "id": "c", "text": "Tjur och ko" },
+        { "id": "d", "text": "Ko med fjoling" }
+      ],
+      "answer": "a"
+    },
+    {
+      "id": "T-TRAFF-RADJUR",
+      "kind": "tap-image",
+      "category": "vilt",
+      "status": "needs-review",
+      "prompt": "Var ska kulan sitta? Tryck på bilden.",
+      "explanation": "",
+      "source": { "title": "Granskas av instruktör" },
+      "reviewedAt": "2026-11-30",
+      "tags": ["granskas-av-instruktor"],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "image",
+        "file": "File:Roe deer (Capreolus capreolus) young male Cumnor 2.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roe_deer_(Capreolus_capreolus)_young_male_Cumnor_2.jpg",
+        "license": null,
+        "author": "Sharp Photography",
+        "licenseVerified": false
+      }
+    },
+    {
+      "id": "T-LATE-ORRE",
+      "kind": "sound",
+      "category": "vilt",
+      "status": "needs-media",
+      "prompt": "Vilken fågel hör du?",
+      "explanation": "",
+      "source": { "title": "Ljudet" },
+      "reviewedAt": "2026-11-30",
+      "tags": [],
+      "packages": ["testkort"],
+      "media": {
+        "kind": "audio",
+        "file": "File:Black grouse - rolling and hissing sounds.ogg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_grouse_-_rolling_and_hissing_sounds.ogg",
+        "license": null,
+        "author": "Carl Steinbeißer",
+        "licenseVerified": false
+      },
+      "options": [
+        { "id": "a", "text": "Orre" },
+        { "id": "b", "text": "Tjäder" },
+        { "id": "c", "text": "Morkulla" },
+        { "id": "d", "text": "Trana" }
+      ],
+      "answer": "a"
+    }
+  ]
+}

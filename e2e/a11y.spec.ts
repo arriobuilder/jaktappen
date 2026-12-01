@@ -21,6 +21,37 @@ for (const item of menu) {
   });
 }
 
+/** Undersidor. Läggs till här när nya sidor byggs. */
+const pages = [
+  '/trana/runda?typ=alla-format',
+  '/trana/sparade',
+  '/infor/radjur-vaktjakt',
+  '/infor/uppskjutning',
+  '/infor/nytt',
+  '/infor/aret-runt',
+  '/sla-upp/arter',
+  '/sla-upp/ordlista',
+  '/laget/duell',
+  '/laget/topplista',
+  '/laget/paket',
+  '/laget/bjud-in',
+  '/laget/nytt',
+  '/laget/nytt/nyhet-1',
+  '/pass',
+  '/kalender',
+  '/installningar',
+];
+
+for (const path of pages) {
+  test(`${path}: inga WCAG-fel enligt axe`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('heading').first()).toBeVisible();
+    const result = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+    expect(result.passes.length).toBeGreaterThan(5);
+    expect(result.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+  });
+}
+
 test('sidan är på svenska', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'sv');

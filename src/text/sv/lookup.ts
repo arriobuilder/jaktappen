@@ -1,0 +1,55 @@
+/** Text för Slå upp: sök, kategorier, artiklar och ordlista. */
+export const lookup = {
+  title: 'Slå upp',
+  intro: 'Sök bland arter, vapen, hundar, regler och ord.',
+  search: {
+    label: 'Sök i Slå upp',
+    placeholder: 'Sök, till exempel rådjur',
+    resultsHeading: 'Sökträffar',
+    results: (n: number) => (n === 1 ? '1 träff' : `${n} träffar`),
+    emptyTitle: 'Inga träffar',
+    emptyText: (q: string) => `Vi hittade inget som matchar "${q}". Prova ett annat ord.`,
+    clear: 'Rensa sökningen',
+  },
+  categories: {
+    heading: 'Kategorier',
+    count: (n: number) => (n === 1 ? '1 uppslag' : `${n} uppslag`),
+    names: {
+      arter: 'Arter',
+      vapen: 'Vapen och ammunition',
+      hundar: 'Hundar',
+      regler: 'Regler',
+      ordlista: 'Ordlista',
+    },
+  },
+  category: {
+    eyebrow: 'Slå upp',
+    empty: 'Här finns inga uppslag än.',
+    notFound: 'Kategorin finns inte.',
+  },
+  glossary: {
+    letterLabel: (letter: string) => `Bokstaven ${letter}`,
+  },
+  article: {
+    notFound: 'Uppslaget finns inte.',
+    notFoundText: 'Det kan ha flyttats eller tagits bort.',
+    loading: 'Laddar…',
+    sources: 'Källor',
+    noSources: 'Källor saknas ännu.',
+    reviewed: (date: string) => `Granskad ${date}`,
+    notReviewed: 'Inte granskad',
+    expires: (date: string) => `Ses över senast ${date}`,
+    related: 'Relaterade uppslag',
+    tags: 'Ämnen',
+    imageLabel: (caption: string) => `Bild: ${caption}`,
+    imagePlaceholder: 'Bild saknas',
+    imageCredit: (author: string, license: string) => `Foto: ${author} · Licens: ${license}`,
+    factBox: 'Fakta',
+    callout: {
+      info: 'Bra att veta',
+      warning: 'Observera',
+    },
+    openSource: (title: string) => `Öppna källan ${title}`,
+  },
+  disabled: 'Slå upp är avstängt just nu.',
+} as const;

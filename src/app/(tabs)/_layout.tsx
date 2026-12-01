@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MenuButton } from '@/navigation/MenuButton';
 import { menu } from '@/navigation/menu';
+import { isEnabled } from '@/config/features';
 import { t } from '@/text';
 import { useTheme } from '@/theme';
 
@@ -28,11 +29,13 @@ export default function TabsLayout() {
           paddingBottom: Math.max(insets.bottom, theme.space.xl + 2),
         }}
       >
-        {menu.map((item) => (
-          <TabTrigger key={item.name} name={item.name} href={item.href as Href} asChild>
-            <MenuButton label={item.label} icon={item.icon} />
-          </TabTrigger>
-        ))}
+        {menu
+          .filter((item) => !item.feature || isEnabled(item.feature))
+          .map((item) => (
+            <TabTrigger key={item.name} name={item.name} href={item.href as Href} asChild>
+              <MenuButton label={item.label} icon={item.icon} />
+            </TabTrigger>
+          ))}
       </TabList>
     </Tabs>
   );

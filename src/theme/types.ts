@@ -28,6 +28,8 @@ export interface TextStyleToken {
 
 export interface Theme {
   name: string;
+  /** Ljust eller mörkt. Styr statusraden och vad som räknas som tema för kvällen. */
+  mode: 'light' | 'dark';
   color: {
     background: string;
     surface: string;

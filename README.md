@@ -1,8 +1,8 @@
 # jaktappen
 
-Arbetsnamn. En app för den som jagar och vill vara lite bättre förberedd nästa gång. Ledord: rätt och riktigt, kul och inbjudande.
+Arbetsnamn. En app för den som jagar och vill vara lite bättre förberedd nästa gång, året runt. Ledord: rätt och riktigt, kul och inbjudande.
 
-**Läge:** första bygget, steg 1 av 7. Se [byggplanen](docs/2026-11-30-byggplan.md).
+**Webb:** https://jaktappen.expo.app · **Läge:** första bygget. Alla fem flikar finns. Träna har de riktiga frågorna. Allt annat har märkt låtsasinnehåll bakom brytare. Se [färdplanen](docs/fardplan.md).
 
 ## Kom igång
 
@@ -17,23 +17,28 @@ npm start         # QR-kod för Expo Go på telefonen
 ## Kontroller
 
 ```bash
-npm run check     # typkontroll, lint och tester
-npm run format    # formaterar koden
-npm run build:web && npm run test:a11y   # tillgänglighet i webbläsare (WCAG 2.2 AA)
+npm run check                          # typkontroll, lint, format och tester
+npm run build:web && npm run test:a11y # tillgänglighet i webbläsare (WCAG 2.2 AA)
+npm run mock:report                    # allt låtsasinnehåll som ska bytas ut
+npm run regler:bevaka                  # har lagarna som korten bygger på ändrats?
+npm run bilder:licens                  # licens och upphov för bildkandidaterna
 ```
 
-Samma kontroller körs i GitHub Actions vid varje push och pull request.
+CI kör kontroller, tillgänglighet och säkerhet vid varje push och PR. En PR får en egen förhandslänk, och `main` publiceras till webben.
 
-## Publicering
+## Appen
 
-Webben byggs med `npm run build:web` till `dist/` och publiceras till EAS Hosting automatiskt vid push till `main`. Det kräver secret `EXPO_TOKEN` i repot. Utan den hoppas publiceringen över.
+| Flik eller sida | Innehåll |
+| --- | --- |
+| Hem | Dagens fråga (riktigt kort), dagens art, inför jakten, genvägar |
+| Träna | Rundor med alla kortsorter, kategorier, sparade frågor, facit med källa |
+| Inför | Paket med redo-mätare, checklistor, uppskjutningslogg, Nytt i år, Året runt |
+| Slå upp | Sök, kategorier, artiklar, ordlista |
+| Laget | Mitt lag, duell, topplista, jaktledarens paket, bjud in, Nytt |
+| På pass, Jaktkalender, Inställningar | Position, soltider, väntklocka, kalender, anonymt id, brytare |
 
-## Struktur och underlag
+## Dokumentation
 
-- [Struktur](docs/struktur.md): var tema, text, kortsorter och innehåll ligger.
-- [Tillgänglighet](docs/tillganglighet.md): WCAG 2.2 AA, vad som kontrolleras automatiskt och vad som görs för hand.
-- [Byggplan](docs/2026-11-30-byggplan.md), [överlämning](docs/2026-11-30-overlamning.md), [principer](docs/2026-11-24-principer.md).
-- [De 25 frågorna](docs/2026-11-23-jaktapp-25-fragor.json) och [testkort per format](docs/2026-11-30-testkort-format.md).
-- [A2-referens](docs/a2-referens/): uppställning och mått, går inte att köra.
+Börja i [docs/](docs/README.md): [struktur](docs/struktur.md), [praxis](docs/praxis/README.md), [beslut](docs/beslut/README.md), [färdplan](docs/fardplan.md), [tillgänglighet](docs/tillganglighet.md) och [underlag](docs/underlag/).
 
 Ingenting kommer från den gamla appen.
