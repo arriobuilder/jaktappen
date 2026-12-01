@@ -19,11 +19,16 @@ const rows = readFileSync(doc, 'utf8')
   .filter(Boolean)
   .map((m) => ({ cards: m[1], file: m[2] }));
 
-const strip = (html = '') =>
-  html
-    .replace(/<[^>]+>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+/** Gör om HTML från Commons till ren text. Rensar tills inget ändras och tar bort lösa < och >. */
+function strip(html = '') {
+  let text = html;
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(/<[^<>]*>/g, '');
+  } while (text !== previous);
+  return text.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+}
 
 const results = [];
 for (const r of rows) {
