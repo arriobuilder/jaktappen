@@ -1,0 +1,8 @@
+# Gitleaks: standardregler, plus ett undantag för Supabase publika nyckel.
+# Den är publik med avsikt (se src/config/backend.ts). Hemliga nycklar är inte undantagna.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Publik Supabase-nyckel (publishable)"
+regexes = ['''sb_publishable_[A-Za-z0-9_-]+''']

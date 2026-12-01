@@ -13,7 +13,18 @@ export type AnalyticsEventName =
   | 'calendar_month_changed'
   | 'calendar_day_selected'
   | 'calendar_event_opened'
-  | 'settings_local_data_cleared';
+  | 'settings_local_data_cleared'
+  // Träna
+  | 'round_started'
+  | 'card_answered'
+  | 'round_completed'
+  | 'more_of_answered'
+  // Test1
+  | 'intro_completed'
+  | 'idea_viewed'
+  | 'idea_voted'
+  | 'feedback_opened'
+  | 'feedback_submitted';
 
 export type AnalyticsProps = Record<string, string | number | boolean | null>;
 

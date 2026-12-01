@@ -1,4 +1,7 @@
+import { isEnabled } from '@/config/features';
+
 import { analytics } from './analytics';
+import { createBackendAnalyticsProvider } from './backend';
 import { identity } from './identity';
 
 /**
@@ -12,5 +15,7 @@ export async function initServices(): Promise<void> {
   } catch {
     // Utan lagring fungerar appen ändå, bara utan beständigt id.
   }
+  // Test1: händelserna skickas anonymt till databasen.
+  if (isEnabled('test1.remote')) analytics.setProvider(createBackendAnalyticsProvider());
   analytics.track('app_open');
 }
