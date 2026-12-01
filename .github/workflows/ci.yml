@@ -44,7 +44,7 @@ jobs:
       - name: Samma kontroll på Test1-bygget
         run: npm run build:web:test1 && npm run test:a11y
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-resultat
           path: test-results/
